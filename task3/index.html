@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Задача 3 — Цвета</title>
+</head>
+<body>
+  <h2>Задача 3: Цвет текста и фона</h2>
+  
+  Цвет текста: <input type="text" id="textColor" placeholder="red, #ff0000, blue"><br><br>
+  Цвет фона: <input type="text" id="bgColor" placeholder="yellow, #ffff00, lightgreen"><br><br>
+  <button onclick="applyColors()" style="padding: 6px 12px;">Применить</button>
+
+  <p id="demoPara" style="margin-top: 20px; padding: 10px; border: 1px solid #ddd;">
+    Этот абзац изменит цвет текста и фон при нажатии кнопки.
+  </p>
+
+  <script>
+    function applyColors() {
+      const textColor = document.getElementById('textColor').value.trim();
+      const bgColor = document.getElementById('bgColor').value.trim();
+      const p = document.getElementById('demoPara');
+
+      if (textColor) p.style.color = textColor;
+      if (bgColor) p.style.backgroundColor = bgColor;
+    }
+  </script>
+</body>
+</html>

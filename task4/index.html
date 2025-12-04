@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Задача 4 — Рамка таблицы</title>
+  <style>
+    #myTable {
+      margin-top: 15px;
+      border-collapse: collapse;
+    }
+    #myTable td {
+      padding: 10px;
+      border: 1px solid #999;
+    }
+  </style>
+</head>
+<body>
+  <h2>Задача 4: Рамка таблицы</h2>
+  
+  Толщина рамки (px): <input type="number" id="borderWidth" value="2" min="0"><br><br>
+  Цвет рамки: <input type="text" id="borderColor" value="black" placeholder="red, #ff0000"><br><br>
+  <button onclick="updateBorder()" style="padding: 6px 12px;">Обновить рамку</button>
+
+  <table id="myTable">
+    <tr><td>Ячейка A1</td><td>Ячейка B1</td></tr>
+    <tr><td>Ячейка A2</td><td>Ячейка B2</td></tr>
+  </table>
+
+  <script>
+    function updateBorder() {
+      const width = document.getElementById('borderWidth').value;
+      const color = document.getElementById('borderColor').value.trim();
+
+      const table = document.getElementById('myTable');
+      table.style.border = `${width}px solid ${color}`;
+
+      const cells = table.querySelectorAll('td');
+      cells.forEach(cell => {
+        cell.style.border = `${width}px solid ${color}`;
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Задача 1 — Смена изображения</title>
+</head>
+<body>
+  <h2>Задача 1: Загрузка изображения по имени</h2>
+  <p>Введите имя файла: <code>1.jpg</code>, <code>2.jpg</code> или <code>3.jpg</code></p>
+  
+  <input type="text" id="imgName" placeholder="Например: 1.jpg">
+  <button onclick="changeImage()">Загрузить</button>
+  <br><br>
+  
+  <img id="targetImg" src="img/1.jpg" alt="Изображение" width="300" style="border: 1px solid #ccc;">
+
+  <script>
+    function changeImage() {
+      const name = document.getElementById('imgName').value.trim();
+      if (!name) {
+        alert("Введите имя файла!");
+        return;
+      }
+      if (!name.match(/\.(jpg|jpeg|png|gif)$/i)) {
+        alert("Укажите файл с расширением: .jpg, .png и т.д.");
+        return;
+      }
+      document.getElementById('targetImg').src = 'img/' + name;
+    }
+  </script>
+</body>
+</html>
